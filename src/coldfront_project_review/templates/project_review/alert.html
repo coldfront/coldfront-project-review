@@ -1,0 +1,5 @@
+{% if object.status == "pending" %}
+    <c-alert type="warning">
+        You need to <a href="{% url 'ras:project_reviewrequired' pk=object.pk %}">review</a> this project.
+    </c-alert>
+{% endif %}

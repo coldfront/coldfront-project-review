@@ -1,0 +1,75 @@
+{% extends 'ras/base.html' %}
+{% load buttons %}
+{% load i18n %}
+
+
+{% block extra_controls %}
+  {% if transitions %}
+    {% action_buttons transitions object %}
+  {% endif %}
+{% endblock extra_controls %}
+
+{% block content %}
+<c-layout.panels>
+{% if object.status == "reviewed" %}
+<c-slot name="left">
+    <c-card header="Review Submitted" only>
+        <div class="card-body">
+            <p>Your review has been submitted and is under review.</p>
+        </div>
+    </c-card>
+</c-slot>
+{% elif object.status == "active" %}
+<c-slot name="left">
+    <c-card header="Review Up-to-date" only>
+        <div class="card-body">
+            <p>Your review is up-to-date. Thank you!</p>
+        </div>
+    </c-card>
+</c-slot>
+{% elif object.status == "denied" %}
+<c-slot name="left">
+    <c-card header="Review Denied" only>
+        <div class="card-body">
+            <p>Your review has been denied. Please contact your administrator for details.</p>
+        </div>
+    </c-card>
+  </c-slot>
+{% elif object.status == "pending" %}
+  <c-slot name="left">
+    <c-card header="Review Required" only>
+        <div class="card-body">
+            <p>You are required to review your project information in order to renew
+            your group's access. The information provided by researchers is compiled
+            and used to help make the case to for continued investment in our
+            resources. Up-to-date and accurate information is crucial to our
+            security and success.</p>
+
+            <p>Please take moment and update the following information:</p>
+
+            <ol>
+                <li><a href="{% url 'ras:project' pk=object.pk %}"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Verify</a> your project description is accurate</li>
+                <li><a href="{% url 'ras:project_users' pk=object.pk %}"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Verify</a> Verify the user accounts on your project and remove any that should no longer have access</li>
+            </ol>
+            <div class="m-5 text-center">
+                {% cotton button.review url="{% url 'ras:project_review' pk=object.pk %}" label="{% trans 'Sumbit Review' %}" type="modal" /%}
+            </div>
+        </div>
+    </c-card>
+  </c-slot>
+  <c-slot name="right">
+    <c-card.list header='{% trans "Users" %}' only>
+        {% for u in object.users.all %}
+        <c-card.list.item>
+            {{ u.user.get_full_name }}
+        </c-card.list.item>
+        {% empty %}
+        <c-card.list.item>
+            {% trans "None" %}
+        </c-card.list.item>
+        {% endfor %}
+    </c-card>
+  </c-slot>
+{% endif %}
+</c-layout.panels>
+{% endblock %}

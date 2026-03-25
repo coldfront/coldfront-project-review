@@ -1,0 +1,21 @@
+version = 1
+SPDX-PackageName = "coldfront-project-review"
+SPDX-PackageDownloadLocation = "https://github.com/coldfront/coldfront-project-review"
+
+[[annotations]]
+path = [
+    ".python-version",
+    "pyproject.toml",
+    "**.md",
+    "**.html",
+    "**.gitignore",
+]
+SPDX-FileCopyrightText = "(C) ColdFront Authors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+    "uv.lock",
+]
+SPDX-FileCopyrightText = "NONE"
+SPDX-License-Identifier = "CC0-1.0"
