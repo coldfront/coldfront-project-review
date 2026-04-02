@@ -10,8 +10,6 @@ from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 from viewflow import fsm
 
-from .object_actions import ReviewObject
-
 
 class AllocationStatusWithProjectReviewFlow(AllocationStatusFlow):
     """
@@ -35,7 +33,7 @@ class ProjectStatusFlow(ColdFrontFlow):
     actions = (
         actions.ApproveObject,
         actions.DenyObject,
-        ReviewObject,
+        actions.ReviewObject,
     )
 
     def __init__(self, project):
