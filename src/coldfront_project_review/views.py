@@ -47,7 +47,7 @@ class ProjectReviewRequiredView(generic.ObjectView):
             if obj.status == ProjectStatusChoices.STATUS_ACTIVE
             else format_html('<i class="fa-solid fa-warning"></i>')
         ),
-        permission="ras.review_project",
+        permission="ras.change_project",
         weight=200,
     )
 
